@@ -139,6 +139,7 @@ object Cryptography {
 
     fun generateKeysIK(
         context: Context,
+        payload: ByteArray, // TODO()
         ephemeralKeyPair: Protocols.CloseableCurve15519KeyPair,
         authenticationPublicKey: ByteArray,
         staticKeyPair: Protocols.CloseableCurve15519KeyPair,
@@ -221,6 +222,7 @@ object Cryptography {
 
     fun generateKeysIKForwardSecrecy(
         context: Context,
+        payload: ByteArray, // TODO()
         h: ByteArray,
         ck: ByteArray,
         ephemeralKeyPair: Protocols.CloseableCurve15519KeyPair,
@@ -231,8 +233,6 @@ object Cryptography {
     ) : NoiseIKKeys {
         val protocols = Protocols(context)
 
-        // Shadowed vars — use local mutable copies so we can zero them
-        // Note: the incoming h and ck are owned by the caller; don't zero them here
         var localH = h + ephemeralResponderPublicKey.sha256()
         var localCk = ck.copyOf() // defensive copy — we'll mutate and zero this
 
